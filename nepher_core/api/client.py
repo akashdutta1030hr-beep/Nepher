@@ -316,6 +316,11 @@ class TournamentAPI:
         response = await self._request("GET", f"/api/v1/tournaments/{tournament_id}")
         return Tournament(**response.json())
 
+    async def get_tournament_raw(self, tournament_id: str) -> dict[str, Any]:
+        """Get full tournament JSON including extended dashboard fields."""
+        response = await self._request("GET", f"/api/v1/tournaments/{tournament_id}")
+        return response.json()
+
     async def get_subnet_config(self, tournament_id: str) -> dict[str, Any]:
         """
         Download subnet configuration for a tournament.
@@ -403,6 +408,28 @@ class TournamentAPI:
             f"/api/v1/tournaments/{tournament_id}/winner-hotkey",
         )
         return WinnerInfo(**response.json())
+
+    async def get_leaderboard(
+        self,
+        tournament_id: str,
+        phase: Optional[str] = None,
+        limit: int = 20,
+        offset: int = 0,
+    ) -> dict[str, Any]:
+        """
+        Fetch tournament leaderboard entries.
+
+        Endpoint: GET /api/v1/scores/leaderboard/{tournament_id}
+        """
+        params: dict[str, Any] = {"limit": limit, "offset": offset}
+        if phase:
+            params["phase"] = phase
+        response = await self._request(
+            "GET",
+            f"/api/v1/scores/leaderboard/{tournament_id}",
+            params=params,
+        )
+        return response.json()
 
     async def get_preliminary_leader(
         self,

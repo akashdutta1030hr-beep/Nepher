@@ -47,6 +47,26 @@ nepher-miner submit --path ./my-agent --config config/miner_config.yaml
 
 → Full guide: [docs/miner-guide.md](docs/miner-guide.md)
 
+### Local mining dashboard
+
+Read-only UI for live tournaments, timelines, leaderboards, wallet/SN49 status, and mining guides:
+
+```bash
+pip install -e ".[dashboard]"
+./scripts/start_dashboard.sh
+# Open http://localhost:5173
+```
+
+→ Details: [dashboard/README.md](dashboard/README.md)
+
+**PM2 (production, single port):**
+
+```bash
+chmod +x scripts/pm2-dashboard.sh
+./scripts/pm2-dashboard.sh
+# Open http://localhost:8898
+```
+
 ### Validators (GPU)
 
 Requires NVIDIA GPU (A100+ recommended), Isaac Sim 5.1, Isaac Lab 2.3.0, Docker + NVIDIA Container Toolkit.
